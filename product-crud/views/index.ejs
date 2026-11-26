@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product CRUD</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f4f8;
+      padding: 30px;
+    }
+
+    h1 {
+      color: #222;
+    }
+
+    form, .product {
+      background: white;
+      padding: 20px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+    }
+
+    input, textarea {
+      display: block;
+      width: 95%;
+      padding: 10px;
+      margin: 10px 0;
+    }
+
+    button, a {
+      padding: 8px 12px;
+      cursor: pointer;
+      margin-right: 5px;
+    }
+
+    .delete-btn {
+      background: #dc3545;
+      color: white;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Product Management</h1>
+
+  <h2>Add New Product</h2>
+
+  <form action="/products" method="POST">
+    <input type="text" name="name" placeholder="Product Name" required>
+
+    <input type="number" name="price" placeholder="Product Price" min="0" required>
+
+    <textarea name="description" placeholder="Product Description" required></textarea>
+
+    <button type="submit">Add Product</button>
+  </form>
+
+  <h2>All Products</h2>
+
+  <% products.forEach(product => { %>
+    <div class="product">
+      <h3><%= product.name %></h3>
+
+      <p>Price: ₹<%= product.price %></p>
+
+      <p><%= product.description %></p>
+
+      <a href="/products/<%= product.id %>/edit">
+        Edit
+      </a>
+
+      <form
+        action="/products/<%= product.id %>?_method=DELETE"
+        method="POST"
+        style="display:inline;"
+      >
+        <button class="delete-btn" type="submit">
+          Delete
+        </button>
+      </form>
+    </div>
+  <% }) %>
+
+</body>
+</html>

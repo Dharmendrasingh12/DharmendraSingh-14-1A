@@ -1,0 +1,28 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Students</title>
+</head>
+<body>
+  <h1>Student List</h1>
+
+  <% if (students.length === 0) { %>
+    <p>No students found.</p>
+  <% } else { %>
+    <ul>
+      <% students.forEach(student => { %>
+        <li>
+          <strong><%= student.name %></strong>
+          - <%= student.course %>
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
+
+  <a href="/students/add">Add New Student</a>
+  <br><br>
+
+  <a href="/">Home</a>
+</body>
+</html>
